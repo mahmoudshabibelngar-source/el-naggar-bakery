@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>مخبز وحلواني النجار</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --main:#8b5a2b; /* لون الزان */
+  --bg:#f5f1ea;
+  --text:#222;
+  --card:#ffffff;
+}
+body.dark{
+  --bg:#121212;
+  --text:#eee;
+  --card:#1e1e1e;
+}
+
+*{box-sizing:border-box;font-family:Tahoma}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  transition:0.3s;
+}
+
+/* Splash */
+#splash{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#5a3a1a,#8b5a2b);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  animation:fadeout 1s ease forwards;
+  animation-delay:3s;
+}
+#splash h1{
+  color:#fff;
+  font-size:32px;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+  100%{transform:scale(1)}
+}
+@keyframes fadeout{
+  to{opacity:0;visibility:hidden}
+}
+
+/* Header */
+header{
+  background:var(--main);
+  color:white;
+  padding:20px;
+  text-align:center;
+}
+header h1{margin:0}
+
+/* Toggle */
+.toggle{
+  position:fixed;
+  left:15px;
+  top:15px;
+  background:var(--main);
+  color:white;
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* Sections */
+section{
+  padding:30px;
+}
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:15px;
+  margin-bottom:20px;
+}
+
+/* Notice */
+.notice{
+  border-right:6px solid var(--main);
+  background:#fff3e6;
+}
+body.dark .notice{
+  background:#2a1a0e;
+}
+
+/* Products */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:15px;
+}
+.product{
+  background:var(--card);
+  border-radius:15px;
+  padding:15px;
+  text-align:center;
+}
+.product img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:10px;
+  background:#ccc;
+}
+.price{
+  color:var(--main);
+  font-weight:bold;
+}
+
+/* Footer */
+footer{
+  background:#000;
+  color:white;
+  text-align:center;
+  padding:15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Splash -->
+<div id="splash">
+  <h1>اللي يحب النبي ﷺ يصلي عليه</h1>
+</div>
+
+<div class="toggle" onclick="toggleMode()">🌙 / ☀️</div>
+
+<header>
+  <h1>مخبز وحلواني النجار</h1>
+  <p>
+    إدارة: سلطان المخابز<br>
+    المعلم محمد عبد الجيد أبو سندس
+  </p>
+</header>
+
+<section class="card">
+  <h3>📞 أرقام التواصل</h3>
+  <p>
+    01211162933 – الحاج سيد<br>
+    01276867667 – المعلم أبو سندس<br>
+    01068300832 – الحاج أحمد
+  </p>
+</section>
+
+<!-- 🔔 الملحوظة -->
+<section class="card notice">
+  <h3>🔔 ملحوظة هامة</h3>
+  <p style="font-size:18px;font-weight:bold;line-height:1.8">
+    الاستفسار عن المنتجات والأسعار يتم عبر الهاتف فقط<br>
+    ولا يوجد حجز أونلاين<br>
+    الحجز والاستلام من المحل مباشرة
+  </p>
+</section>
+
+<section class="card">
+  <h3>📍 العنوان</h3>
+  <p><strong>أبو صوير – المحطة – شارع المطار</strong></p>
+</section>
+
+<section>
+  <h2>🧁 المنتجات</h2>
+  <div class="products">
+
+    <!-- قالب منتج -->
+    <div class="product">
+      <img src="" alt="صورة المنتج">
+      <h4>اسم المنتج</h4>
+      <div class="price">السعر: --- جنيه</div>
+    </div>
+
+    <!-- كرر القالب لحد 50 منتج -->
+    <div class="product"><img><h4>اسم المنتج</h4><div class="price">السعر:</div></div>
+    <div class="product"><img><h4>اسم المنتج</h4><div class="price">السعر:</div></div>
+    <div class="product"><img><h4>اسم المنتج</h4><div class="price">السعر:</div></div>
+    <div class="product"><img><h4>اسم المنتج</h4><div class="price">السعر:</div></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>🎥 فيديوهات</h2>
+  <video controls width="100%">
+    <source src="" type="video/mp4">
+    المتصفح لا يدعم الفيديو
+  </video>
+</section>
+
+<footer>
+  © مخبز وحلواني النجار
+</footer>
+
+<script>
+function toggleMode(){
+  document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
